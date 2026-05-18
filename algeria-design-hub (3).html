@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Algeria Design Hub — منصة التصميم الجزائرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg:#0a0a0f;
+  --bg2:#111118;
+  --bg3:#16161f;
+  --card:#1a1a26;
+  --card2:#1f1f2e;
+  --border:#2a2a3d;
+  --border2:#35355a;
+  --accent:#6c63ff;
+  --accent2:#a78bfa;
+  --gold:#f5c842;
+  --green:#22c55e;
+  --red:#ef4444;
+  --text:#f0eeff;
+  --text2:#a09db8;
+  --text3:#6b6880;
+  --dzd:#22c55e;
+  --usd:#6c63ff;
+  --font:'Tajawal',sans-serif;
+}
+
+body{
+  font-family:var(--font);
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  direction:rtl;
+}
+
+/* ── NOISE TEXTURE ── */
+body::before{
+  content:'';
+  position:fixed;inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events:none;z-index:0;opacity:.4;
+}
+
+/* ── NAVBAR ── */
+nav{
+  position:sticky;top:0;z-index:100;
+  background:rgba(10,10,15,.85);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  padding:0 2rem;
+  display:flex;align-items:center;gap:1rem;height:64px;
+}
+.logo{
+  font-family:'Cairo',sans-serif;
+  font-size:1.25rem;font-weight:700;
+  color:var(--text);
+  display:flex;align-items:center;gap:.5rem;
+}
+.logo-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:var(--accent);
+  box-shadow:0 0 12px var(--accent);
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.6;transform:scale(.85)}}
+
+nav .search-wrap{flex:1;max-width:500px;margin:0 auto;}
+.search-box{
+  width:100%;
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:12px;
+  padding:.55rem 1rem .55rem 3rem;
+  color:var(--text);
+  font-family:var(--font);font-size:.95rem;
+  transition:border-color .2s,box-shadow .2s;
+  direction:rtl;
+  position:relative;
+}
+.search-wrap{position:relative;}
+.search-wrap::before{
+  content:'🔍';
+  position:absolute;left:.85rem;top:50%;transform:translateY(-50%);
+  font-size:.9rem;z-index:1;pointer-events:none;
+}
+.search-box:focus{
+  outline:none;
+  border-color:var(--accent);
+  box-shadow:0 0 0 3px rgba(108,99,255,.15);
+}
+.search-box::placeholder{color:var(--text3);}
+
+.nav-actions{display:flex;align-items:center;gap:.75rem;margin-right:auto;}
+.btn{
+  font-family:var(--font);
+  padding:.5rem 1.1rem;
+  border-radius:10px;
+  font-size:.88rem;font-weight:500;
+  cursor:pointer;transition:all .2s;border:none;
+}
+.btn-ghost{
+  background:transparent;
+  border:1px solid var(--border2);
+  color:var(--text2);
+}
+.btn-ghost:hover{background:var(--card);color:var(--text);}
+.btn-accent{
+  background:var(--accent);color:#fff;
+}
+.btn-accent:hover{background:#7c73ff;transform:translateY(-1px);}
+
+/* ── HERO ── */
+.hero{
+  position:relative;z-index:1;
+  padding:4rem 2rem 3rem;
+  text-align:center;
+  overflow:hidden;
+}
+.hero::after{
+  content:'';
+  position:absolute;
+  top:-60px;left:50%;transform:translateX(-50%);
+  width:600px;height:300px;
+  background:radial-gradient(ellipse,rgba(108,99,255,.18) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero h1{
+  font-family:'Cairo',sans-serif;
+  font-size:clamp(2rem,5vw,3.2rem);
+  font-weight:700;line-height:1.2;
+  background:linear-gradient(135deg,#fff 30%,var(--accent2));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:.75rem;
+}
+.hero p{color:var(--text2);font-size:1.1rem;max-width:520px;margin:0 auto 2rem;}
+
+/* ── SUGGESTIONS ── */
+.suggestions{
+  display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;
+  margin-bottom:2rem;
+}
+.tag{
+  padding:.35rem .9rem;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  font-size:.82rem;color:var(--text2);
+  cursor:pointer;transition:all .2s;
+}
+.tag:hover{border-color:var(--accent);color:var(--accent2);background:rgba(108,99,255,.1);}
+
+/* ── STATS ── */
+.stats{
+  display:flex;justify-content:center;gap:3rem;
+  padding:1.5rem 2rem;
+  border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+  background:var(--bg2);
+}
+.stat{text-align:center;}
+.stat-num{font-size:1.6rem;font-weight:700;color:var(--accent2);}
+.stat-label{font-size:.8rem;color:var(--text3);margin-top:.2rem;}
+
+/* ── MAIN LAYOUT ── */
+.container{max-width:1200px;margin:0 auto;padding:2rem;}
+
+/* ── FILTERS ── */
+.filters{
+  display:flex;align-items:center;gap:.75rem;
+  margin-bottom:1.75rem;flex-wrap:wrap;
+}
+.filter-btn{
+  padding:.4rem 1rem;
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:8px;
+  font-family:var(--font);font-size:.85rem;color:var(--text2);
+  cursor:pointer;transition:all .18s;
+}
+.filter-btn:hover,.filter-btn.active{
+  background:rgba(108,99,255,.15);
+  border-color:var(--accent);
+  color:var(--accent2);
+}
+.results-count{margin-right:auto;font-size:.85rem;color:var(--text3);}
+
+/* ── GRID ── */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:1.25rem;
+}
+
+/* ── TEMPLATE CARD ── */
+.tpl-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  overflow:hidden;
+  cursor:pointer;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+  position:relative;
+}
+.tpl-card:hover{
+  transform:translateY(-4px);
+  border-color:var(--border2);
+  box-shadow:0 12px 40px rgba(0,0,0,.4);
+}
+.tpl-thumb{
+  height:170px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:3rem;
+  position:relative;overflow:hidden;
+}
+.tpl-badge{
+  position:absolute;top:.6rem;right:.6rem;
+  padding:.2rem .6rem;
+  border-radius:6px;
+  font-size:.7rem;font-weight:600;
+}
+.badge-free{background:rgba(34,197,94,.15);color:var(--green);border:1px solid rgba(34,197,94,.3);}
+.badge-pro{background:rgba(245,200,66,.12);color:var(--gold);border:1px solid rgba(245,200,66,.3);}
+.badge-new{background:rgba(108,99,255,.18);color:var(--accent2);border:1px solid rgba(108,99,255,.35);}
+
+.tpl-body{padding:1rem;}
+.tpl-title{font-size:.95rem;font-weight:600;margin-bottom:.3rem;}
+.tpl-meta{
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:.8rem;color:var(--text3);margin-bottom:.75rem;
+}
+.tpl-source{
+  display:inline-flex;align-items:center;gap:.3rem;
+  padding:.15rem .5rem;
+  background:var(--bg3);border-radius:5px;
+  font-size:.72rem;color:var(--text3);
+}
+.tpl-price{
+  display:flex;align-items:center;justify-content:space-between;
+}
+.price-dzd{font-size:1rem;font-weight:700;color:var(--dzd);}
+.price-usd{font-size:.8rem;color:var(--text3);}
+.btn-use{
+  padding:.35rem .8rem;
+  background:var(--accent);color:#fff;
+  border:none;border-radius:8px;
+  font-family:var(--font);font-size:.8rem;font-weight:500;
+  cursor:pointer;transition:all .18s;
+}
+.btn-use:hover{background:#7c73ff;}
+
+/* ── PAYMENT MODAL ── */
+.overlay{
+  display:none;
+  position:fixed;inset:0;z-index:200;
+  background:rgba(0,0,0,.7);
+  backdrop-filter:blur(8px);
+  align-items:center;justify-content:center;
+}
+.overlay.open{display:flex;}
+.modal{
+  background:var(--card2);
+  border:1px solid var(--border2);
+  border-radius:20px;
+  padding:2rem;
+  width:min(480px,95vw);
+  direction:rtl;
+  animation:slideUp .25s ease;
+}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+.modal-header{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1.5rem;
+}
+.modal-title{font-size:1.1rem;font-weight:700;}
+.close-btn{
+  background:var(--bg3);border:1px solid var(--border);
+  width:32px;height:32px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:var(--text2);font-size:1.1rem;transition:all .15s;
+}
+.close-btn:hover{background:var(--border);color:var(--text);}
+
+.plan-info{
+  background:var(--bg3);border-radius:12px;padding:1rem;
+  display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;
+}
+.plan-thumb{font-size:2rem;}
+.plan-name{font-weight:600;font-size:.95rem;}
+.plan-sub{font-size:.8rem;color:var(--text3);}
+
+/* payment methods */
+.pay-label{font-size:.85rem;color:var(--text2);margin-bottom:.65rem;font-weight:500;}
+.pay-methods{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-bottom:1.25rem;}
+.pay-opt{
+  background:var(--bg3);
+  border:1.5px solid var(--border);
+  border-radius:12px;padding:.75rem;
+  cursor:pointer;transition:all .18s;
+  display:flex;flex-direction:column;gap:.25rem;
+}
+.pay-opt:hover{border-color:var(--border2);}
+.pay-opt.selected{border-color:var(--accent);background:rgba(108,99,255,.08);}
+.pay-opt.selected.dzd-method{border-color:var(--green);background:rgba(34,197,94,.06);}
+.pay-icon{font-size:1.4rem;}
+.pay-name{font-size:.82rem;font-weight:600;}
+.pay-type{
+  font-size:.7rem;padding:.1rem .4rem;border-radius:4px;
+  display:inline-block;width:fit-content;
+}
+.type-dzd{background:rgba(34,197,94,.12);color:var(--green);}
+.type-usd{background:rgba(108,99,255,.12);color:var(--accent2);}
+
+/* price display */
+.price-display{
+  background:var(--bg);border-radius:12px;
+  padding:1rem 1.25rem;
+  display:flex;align-items:center;justify-content:space-between;
+  margin-bottom:1.25rem;
+  border:1px solid var(--border);
+}
+.price-main{font-size:1.5rem;font-weight:700;}
+.price-main.in-dzd{color:var(--dzd);}
+.price-main.in-usd{color:var(--accent2);}
+.price-note{font-size:.78rem;color:var(--text3);}
+
+.btn-pay{
+  width:100%;padding:.85rem;
+  background:var(--accent);color:#fff;
+  border:none;border-radius:12px;
+  font-family:var(--font);font-size:1rem;font-weight:600;
+  cursor:pointer;transition:all .2s;
+}
+.btn-pay:hover{background:#7c73ff;transform:translateY(-1px);}
+.btn-pay.dzd{background:linear-gradient(135deg,#16a34a,#22c55e);}
+.btn-pay.dzd:hover{background:linear-gradient(135deg,#15803d,#16a34a);}
+
+/* ── SECTION TITLE ── */
+.section-title{
+  font-family:'Cairo',sans-serif;
+  font-size:1.1rem;font-weight:700;
+  color:var(--text);margin-bottom:1.25rem;
+  display:flex;align-items:center;gap:.6rem;
+}
+.section-title::before{
+  content:'';width:4px;height:20px;
+  background:var(--accent);border-radius:2px;
+}
+
+/* ── FOOTER ── */
+footer{
+  border-top:1px solid var(--border);
+  padding:1.5rem 2rem;
+  text-align:center;
+  color:var(--text3);font-size:.82rem;
+  margin-top:3rem;
+}
+
+/* ── TOAST ── */
+.toast{
+  position:fixed;bottom:1.5rem;left:50%;transform:translateX(-50%) translateY(80px);
+  background:var(--card2);border:1px solid var(--border2);
+  border-radius:12px;padding:.75rem 1.25rem;
+  font-size:.88rem;color:var(--text);
+  z-index:300;transition:transform .3s ease;
+  white-space:nowrap;
+}
+.toast.show{transform:translateX(-50%) translateY(0);}
+.toast.success{border-color:rgba(34,197,94,.4);color:var(--green);}
+
+/* scrollbar */
+::-webkit-scrollbar{width:6px;}
+::-webkit-scrollbar-track{background:var(--bg);}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px;}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo">
+    <div class="logo-dot"></div>
+    Algeria Design Hub
+  </div>
+  <div class="search-wrap">
+    <input class="search-box" type="text" id="searchInput" placeholder="ابحث: بوست مطعم، إعلان عيد، شعار محل..." oninput="filterTemplates()"/>
+  </div>
+  <div class="nav-actions">
+    <button class="btn btn-ghost">تسجيل الدخول</button>
+    <button class="btn btn-accent">ابدأ مجاناً</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <h1>قوالب احترافية<br/>للسوق الجزائري</h1>
+  <p>آلاف القوالب من Gaoding وCanva وChuangkit — مكيّفة بالكامل بالعربي</p>
+  <div class="suggestions">
+    <span class="tag" onclick="setSearch('رمضان كريم')">🌙 رمضان كريم</span>
+    <span class="tag" onclick="setSearch('مطعم جزائري')">🍽️ مطعم جزائري</span>
+    <span class="tag" onclick="setSearch('عودة للمدارس')">📚 عودة للمدارس</span>
+    <span class="tag" onclick="setSearch('عروض العيد')">🎉 عروض العيد</span>
+    <span class="tag" onclick="setSearch('محل ملابس')">👗 محل ملابس</span>
+    <span class="tag" onclick="setSearch('شعار')">✨ شعار</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats">
+  <div class="stat"><div class="stat-num">+12,000</div><div class="stat-label">قالب جاهز</div></div>
+  <div class="stat"><div class="stat-num">3</div><div class="stat-label">منصات مدمجة</div></div>
+  <div class="stat"><div class="stat-num">4</div><div class="stat-label">طرق دفع محلية</div></div>
+  <div class="stat"><div class="stat-num">100%</div><div class="stat-label">دعم RTL عربي</div></div>
+</div>
+
+<!-- MAIN -->
+<div class="container">
+
+  <!-- FILTERS -->
+  <div class="filters">
+    <button class="filter-btn active" onclick="setFilter('all',this)">الكل</button>
+    <button class="filter-btn" onclick="setFilter('social',this)">سوشيال ميديا</button>
+    <button class="filter-btn" onclick="setFilter('restaurant',this)">مطاعم</button>
+    <button class="filter-btn" onclick="setFilter('logo',this)">شعارات</button>
+    <button class="filter-btn" onclick="setFilter('flyer',this)">فلايرات</button>
+    <button class="filter-btn" onclick="setFilter('ramadan',this)">رمضان</button>
+    <button class="filter-btn" onclick="setFilter('school',this)">دراسة</button>
+    <span class="results-count" id="resultsCount"></span>
+  </div>
+
+  <div class="section-title">القوالب المميزة</div>
+
+  <!-- GRID -->
+  <div class="grid" id="templateGrid"></div>
+</div>
+
+<!-- PAYMENT MODAL -->
+<div class="overlay" id="modal">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">إتمام الشراء</div>
+      <div class="close-btn" onclick="closeModal()">✕</div>
+    </div>
+
+    <div class="plan-info">
+      <div class="plan-thumb" id="modalThumb">🎨</div>
+      <div>
+        <div class="plan-name" id="modalName">اسم القالب</div>
+        <div class="plan-sub" id="modalSource">Gaoding · سوشيال ميديا</div>
+      </div>
+    </div>
+
+    <div class="pay-label">اختر طريقة الدفع</div>
+    <div class="pay-methods">
+      <div class="pay-opt dzd-method" onclick="selectPayment('baridimob',this)">
+        <div class="pay-icon">📮</div>
+        <div class="pay-name">Baridimob</div>
+        <div class="pay-type type-dzd">دينار جزائري</div>
+      </div>
+      <div class="pay-opt dzd-method" onclick="selectPayment('cib',this)">
+        <div class="pay-icon">💳</div>
+        <div class="pay-name">CIB / بطاقة ذهبية</div>
+        <div class="pay-type type-dzd">دينار جزائري</div>
+      </div>
+      <div class="pay-opt" onclick="selectPayment('visa',this)">
+        <div class="pay-icon">🌐</div>
+        <div class="pay-name">Visa / Mastercard</div>
+        <div class="pay-type type-usd">دولار أمريكي</div>
+      </div>
+      <div class="pay-opt" onclick="selectPayment('paypal',this)">
+        <div class="pay-icon">🅿️</div>
+        <div class="pay-name">PayPal</div>
+        <div class="pay-type type-usd">دولار أمريكي</div>
+      </div>
+    </div>
+
+    <div class="price-display">
+      <div>
+        <div class="price-main" id="priceMain">—</div>
+        <div class="price-note" id="priceNote">اختر طريقة الدفع أولاً</div>
+      </div>
+      <div style="font-size:.8rem;color:var(--text3);text-align:left">
+        سعر الصرف<br/><span style="color:var(--text2)">1$ = 135 دج</span>
+      </div>
+    </div>
+
+    <button class="btn-pay" id="payBtn" onclick="confirmPayment()">ادفع الآن</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<footer>
+  Algeria Design Hub &copy; 2025 · قوالب من Gaoding · Canva.cn · Chuangkit · دفع بـ Baridimob · CIB · Visa · PayPal
+</footer>
+
+<script>
+// ── DATA ──
+const DZD_RATE = 135;
+const DZD_METHODS = ['baridimob','cib'];
+
+const TEMPLATES = [
+  {id:1,emoji:'🍕',title:'بوست مطعم بيتزا',cat:'restaurant',source:'Gaoding',badge:'free',priceUSD:0,tags:['مطعم','أكل','بيتزا'],bg:'#1a0f0f'},
+  {id:2,emoji:'🌙',title:'تصميم رمضان كريم',cat:'ramadan',source:'Canva.cn',badge:'free',priceUSD:0,tags:['رمضان','ديني'],bg:'#0f0f1a'},
+  {id:3,emoji:'👗',title:'إعلان محل ملابس',cat:'social',source:'Chuangkit',badge:'pro',priceUSD:2.99,tags:['ملابس','موضة','بوست'],bg:'#0a1a15'},
+  {id:4,emoji:'📚',title:'عودة إلى المدارس',cat:'school',source:'Gaoding',badge:'free',priceUSD:0,tags:['مدرسة','دراسة','تعليم'],bg:'#0f1a0a'},
+  {id:5,emoji:'☕',title:'بوست مقهى جزائري',cat:'restaurant',source:'Canva.cn',badge:'new',priceUSD:1.99,tags:['مقهى','قهوة'],bg:'#1a1205'},
+  {id:6,emoji:'✨',title:'شعار محل تجاري',cat:'logo',source:'818ps',badge:'pro',priceUSD:4.99,tags:['شعار','محل','هوية'],bg:'#14081a'},
+  {id:7,emoji:'🎉',title:'إعلان عروض العيد',cat:'flyer',source:'Gaoding',badge:'free',priceUSD:0,tags:['عيد','عروض','خصم'],bg:'#1a0f00'},
+  {id:8,emoji:'💇',title:'إعلان صالون حلاقة',cat:'social',source:'Chuangkit',badge:'pro',priceUSD:2.49,tags:['حلاقة','تجميل'],bg:'#0a0f1a'},
+  {id:9,emoji:'🏋️',title:'إعلان نادي رياضي',cat:'flyer',source:'Gaoding',badge:'new',priceUSD:1.49,tags:['رياضة','نادي','لياقة'],bg:'#0a1510'},
+  {id:10,emoji:'🍔',title:'منيو مطعم وجبات',cat:'restaurant',source:'Canva.cn',badge:'pro',priceUSD:3.99,tags:['منيو','مطعم','وجبة'],bg:'#1a0a0a'},
+  {id:11,emoji:'🎓',title:'شهادة تقدير عربية',cat:'school',source:'818ps',badge:'free',priceUSD:0,tags:['شهادة','تكريم','تعليم'],bg:'#0a0f15'},
+  {id:12,emoji:'🕌',title:'تهنئة عيد الأضحى',cat:'ramadan',source:'Gaoding',badge:'free',priceUSD:0,tags:['عيد','أضحى','ديني'],bg:'#0f1a0f'},
+];
+
+let currentFilter = 'all';
+let currentSearch = '';
+let selectedTemplate = null;
+let selectedPayment = null;
+
+// ── RENDER ──
+function getFiltered(){
+  return TEMPLATES.filter(t=>{
+    const matchCat = currentFilter==='all' || t.cat===currentFilter;
+    const q = currentSearch.toLowerCase();
+    const matchSearch = !q || t.title.includes(q) || t.tags.some(tag=>tag.includes(q)) || t.source.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+}
+
+function render(){
+  const list = getFiltered();
+  const grid = document.getElementById('templateGrid');
+  document.getElementById('resultsCount').textContent = list.length + ' قالب';
+
+  grid.innerHTML = list.map(t=>`
+    <div class="tpl-card" onclick="openModal(${t.id})">
+      <div class="tpl-thumb" style="background:${t.bg}">
+        <span>${t.emoji}</span>
+        <div class="tpl-badge ${t.badge==='free'?'badge-free':t.badge==='pro'?'badge-pro':'badge-new'}">
+          ${t.badge==='free'?'مجاني':t.badge==='pro'?'Pro':'جديد'}
+        </div>
+      </div>
+      <div class="tpl-body">
+        <div class="tpl-title">${t.title}</div>
+        <div class="tpl-meta">
+          <span class="tpl-source">📦 ${t.source}</span>
+          <span>${t.tags.slice(0,2).map(x=>'#'+x).join(' ')}</span>
+        </div>
+        <div class="tpl-price">
+          ${t.priceUSD===0
+            ? '<span class="price-dzd">مجاني</span>'
+            : `<div><div class="price-dzd">${Math.round(t.priceUSD*DZD_RATE).toLocaleString('ar-DZ')} دج</div><div class="price-usd">$${t.priceUSD.toFixed(2)}</div></div>`
+          }
+          <button class="btn-use" onclick="event.stopPropagation();openModal(${t.id})">
+            ${t.priceUSD===0?'استخدم':'اشترِ'}
+          </button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── FILTER / SEARCH ──
+function setFilter(cat,btn){
+  currentFilter=cat;
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  render();
+}
+function filterTemplates(){
+  currentSearch=document.getElementById('searchInput').value;
+  render();
+}
+function setSearch(val){
+  document.getElementById('searchInput').value=val;
+  currentSearch=val;
+  render();
+}
+
+// ── MODAL ──
+function openModal(id){
+  selectedTemplate = TEMPLATES.find(t=>t.id===id);
+  if(!selectedTemplate)return;
+  selectedPayment=null;
+
+  document.getElementById('modalThumb').textContent=selectedTemplate.emoji;
+  document.getElementById('modalName').textContent=selectedTemplate.title;
+  document.getElementById('modalSource').textContent=selectedTemplate.source+' · '+catLabel(selectedTemplate.cat);
+  document.getElementById('priceMain').textContent='—';
+  document.getElementById('priceMain').className='price-main';
+  document.getElementById('priceNote').textContent='اختر طريقة الدفع أولاً';
+  document.getElementById('payBtn').className='btn-pay';
+
+  document.querySelectorAll('.pay-opt').forEach(el=>el.classList.remove('selected'));
+  document.getElementById('modal').classList.add('open');
+}
+function closeModal(){
+  document.getElementById('modal').classList.remove('open');
+}
+document.getElementById('modal').addEventListener('click',function(e){
+  if(e.target===this)closeModal();
+});
+
+function catLabel(c){
+  return{social:'سوشيال ميديا',restaurant:'مطاعم',logo:'شعارات',flyer:'فلايرات',ramadan:'رمضان',school:'دراسة'}[c]||c;
+}
+
+function selectPayment(method, el){
+  selectedPayment=method;
+  document.querySelectorAll('.pay-opt').forEach(b=>b.classList.remove('selected'));
+  el.classList.add('selected');
+  updatePrice();
+}
+
+function updatePrice(){
+  if(!selectedTemplate||!selectedPayment)return;
+  const isDZD = DZD_METHODS.includes(selectedPayment);
+  const pm = document.getElementById('priceMain');
+  const pn = document.getElementById('priceNote');
+  const pb = document.getElementById('payBtn');
+
+  if(selectedTemplate.priceUSD===0){
+    pm.textContent='مجاني';
+    pm.className='price-main in-dzd';
+    pn.textContent='هذا القالب مجاني بالكامل';
+    pb.textContent='استخدم القالب مجاناً';
+    pb.className='btn-pay dzd';
+  } else if(isDZD){
+    const dzd=Math.round(selectedTemplate.priceUSD*DZD_RATE);
+    pm.textContent=dzd.toLocaleString('ar-DZ')+' دج';
+    pm.className='price-main in-dzd';
+    pn.textContent='الدفع بالدينار الجزائري';
+    pb.textContent='ادفع '+dzd.toLocaleString('ar-DZ')+' دج';
+    pb.className='btn-pay dzd';
+  } else {
+    pm.textContent='$'+selectedTemplate.priceUSD.toFixed(2);
+    pm.className='price-main in-usd';
+    pn.textContent='الدفع بالدولار الأمريكي';
+    pb.textContent='Pay $'+selectedTemplate.priceUSD.toFixed(2);
+    pb.className='btn-pay';
+  }
+}
+
+function confirmPayment(){
+  if(!selectedPayment){showToast('اختر طريقة الدفع أولاً','');return;}
+  const isDZD=DZD_METHODS.includes(selectedPayment);
+  const isFree=selectedTemplate.priceUSD===0;
+
+  closeModal();
+  if(isFree){
+    showToast('✅ تم فتح القالب — يمكنك التعديل الآن','success');
+  } else if(isDZD){
+    const dzd=Math.round(selectedTemplate.priceUSD*DZD_RATE);
+    showToast(`✅ تم توجيهك لبوابة ${selectedPayment.toUpperCase()} — ${dzd.toLocaleString('ar-DZ')} دج`,'success');
+  } else {
+    showToast(`✅ تم توجيهك لبوابة ${selectedPayment} — $${selectedTemplate.priceUSD.toFixed(2)}`,'success');
+  }
+}
+
+// ── TOAST ──
+function showToast(msg,type){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.className='toast'+(type?' '+type:'');
+  setTimeout(()=>t.classList.add('show'),10);
+  setTimeout(()=>t.classList.remove('show'),3500);
+}
+
+// ── INIT ──
+render();
+</script>
+</body>
+</html>
